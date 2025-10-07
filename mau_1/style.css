@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Great+Vibes&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  background-color: transparent;
+  outline: none;
+}
+button {
+  cursor: pointer;
+  background-color: transparent;
+  outline: none;
+  border: 0;
+}
+body {
+  min-height: 100vh;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1;
+font-family: "Montserrat", sans-serif;
+}
+.wrapper {
+background: linear-gradient(to bottom, aliceblue, white);
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  max-width: 420px;
+  width: 100%;
+  min-height: 100vh;
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+}
+.flash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+.content-header {
+position: relative;
+    padding: 20px;
+    padding-bottom:36px;
+    width: 100%;
+    height: 100%;
+   background: 
+  linear-gradient(to bottom, rgb(230, 230, 230), white), 
+  url("../images/bg.png") no-repeat center center;
+background-size: cover;
+background-position: 50% 50%;
+background-blend-mode: overlay;
+}
+.content-header-invitation {
+  display: block;
+width: 418px;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  
+}
+.content-header-invitation.bottom {
+    bottom: 42px;
+    top: auto;
+}
+.header {
+
+}
+.container-des {
+  font-size: 12px;
+  padding: 0 20px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 16px;
+  color: #454545;
+  margin-bottom: 56px;
+
+}
+.header-image {
+
+-webkit-mask-box-image-source: url(https://d1mnfbuc51byy1.cloudfront.net/resources/cropShapes/062_2y48xbvq2r2.png);
+    -webkit-mask-box-image-slice: 0 fill;
+    mask-image: url(https://d1mnfbuc51byy1.cloudfront.net/resources/cropShapes/062_2y48xbvq2r2.png);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    position: relative;
+}
+.header-image-star {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    width: 10%;
+    height: 10%;
+}
+.header-image-wedding {
+    display: block;
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    width: 50%;
+    height: 10%;
+}
+.header-image-star2 {
+    display: block;
+    position: absolute;
+    top: 100px;
+    right: 25px;
+    transform: translate(-50%, 50%);
+    width: 5%;
+    height: 5%;
+}
+.header-image-star2.right {
+    top: 140px;
+    width: 3%;
+    height: 3%;
+}
+.header-image-star2.left {
+    top: 70px;
+    left: 75px;
+    width: 3%;
+    height: 3%;
+}
+
+/* ====================== body =========  */
+.content-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 26px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+}
+
+.content-body-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.content-body-name {
+    font-size: 32px;
+    font-family: "Great Vibes", cursive;
+    color: #333;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.line-svg {
+    width: 200px;
+    height: 15px;
+}
+
+/* --- fade elements (ẩn trước khi xuất hiện) --- */
+.fade-element {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- Hiệu ứng khi xuất hiện --- */
+.fade-element.visible[data-animate="fade-up"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-element.visible[data-animate="fade-down"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-element.visible[data-animate="left"] {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-element[data-animate="left"] {
+    transform: translateX(-50px);
+}
+
+.fade-element[data-animate="right"] {
+    transform: translateX(50px);
+}
+
+.fade-element.visible[data-animate="right"] {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-element[data-animate="zoom"] {
+    transform: scale(0.6);
+}
+
+.fade-element.visible[data-animate="zoom"] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ================== time =================  */
+.wedding-time {
+    text-align: center;
+    color: #3a3a3a;
+    margin-top: 30px;
+    
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: fadeIn 2s ease-in-out forwards;
+}
+
+.wedding-time .day {
+    font-family: "Great Vibes", cursive;
+    font-size: 40px;
+    color: #d4a373;
+    animation: fadeSlideDown 2s ease forwards;
+}
+
+.wedding-time .time {
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #333;
+    animation: fadeSlideUp 2s ease forwards 0.2s;
+}
+
+.wedding-time .month,
+.wedding-time .year {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    animation: fadeInSoft 2s ease forwards 0.4s;
+}
+
+/* Hiệu ứng mềm mại */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInSoft {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Cho hiệu ứng scroll mượt (kế thừa từ phần trước) */
+.fade-element {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fade-element.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================== invitation section =================  */
+.invitation-section {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.title {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    color: #222;
+    margin-bottom: 30px;
+}
+
+.photo-gallery {
+    display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        flex-wrap: nowrap;
+        /* luôn 1 hàng */
+        overflow: hidden;
+        padding: 0 5%;
+}
+
+.photo {
+    width: 250px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transition: transform 0.8s ease, opacity 0.8s ease;
+    opacity: 0;
+}
+
+/* lệch nhẹ */
+.photo.left {
+    transform: translateX(-100px);
+}
+
+.photo.right {
+    transform: translateX(100px);
+}
+
+.photo.center {
+    transform: translateY(40px);
+}
+
+/* khi visible */
+.fade-element.visible.photo.left {
+    opacity: 1;
+    transform: translateX(0) scale(1.03);
+    animation: subtle-bounce 2.2s ease forwards 0.3s;
+}
+
+.fade-element.visible.photo.right {
+    opacity: 1;
+    transform: translateX(0) scale(1.03);
+    animation: subtle-bounce 2.2s ease forwards 0.4s;
+}
+
+.fade-element.visible.photo.center {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+    animation: subtle-bounce 2.2s ease forwards 0.5s;
+}
+
+/* hiệu ứng nhún nhẹ */
+@keyframes subtle-bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}

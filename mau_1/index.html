@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        <div class="content-header">
+          <img
+            class="content-header-invitation"
+            src="../images/text_wedding_invitation.png"
+            alt=""
+          />
+          <img
+            class="content-header-invitation bottom"
+            src="../images/text_we_got_married.png"
+            alt=""
+          />
+          <div class="header">
+            <p class="container-des">
+              I love three things in this world. Sun, moon and you. Sun for
+              morning moon for night, and you forever.
+            </p>
+            <div class="header-image">
+              <img src="../images/anhCuoibanner.jpeg" alt="" />
+              <img
+                class="header-image-star"
+                src="../images/ngoi_sao.png"
+                alt=""
+              />
+              <img
+                class="header-image-star2"
+                src="../images/ngoi_sao.png"
+                alt=""
+              />
+              <img
+                class="header-image-star2 right"
+                src="../images/ngoi_sao.png"
+                alt=""
+              />
+              <img
+                class="header-image-star2 left"
+                src="../images/ngoi_sao.png"
+                alt=""
+              />
+              <img
+                class="header-image-wedding"
+                src="../images/text_wedding.png"
+                alt=""
+              />
+            </div>
+            <div class="flash">
+              <img src="../images/anhden_phai.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="content-body">
+          <div class="decor-top fade-element" data-animate="fade-down">
+            <svg
+              viewBox="0 0 100 10"
+              xmlns="http://www.w3.org/2000/svg"
+              class="line-svg"
+            >
+              <path
+                d="M0 5 Q25 0, 50 5 T100 5"
+                fill="transparent"
+                stroke="#d4a373"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+
+          <div class="content-body-inner">
+            <h1 class="content-body-name fade-element left" data-animate="left">
+              Mai Anh
+            </h1>
+            <div
+              class="content-body-name-icon fade-element"
+              data-animate="zoom"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#e63946"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="heart-icon"
+              >
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                />
+              </svg>
+            </div>
+            <h1
+              class="content-body-name fade-element right"
+              data-animate="right"
+            >
+              Minh Quân
+            </h1>
+          </div>
+
+          <div class="decor-bottom fade-element" data-animate="fade-up">
+            <svg
+              viewBox="0 0 100 10"
+              xmlns="http://www.w3.org/2000/svg"
+              class="line-svg"
+            >
+              <path
+                d="M0 5 Q25 0, 50 5 T100 5"
+                fill="transparent"
+                stroke="#d4a373"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="wedding-time fade-element" data-animate="fade-up">
+          <div class="day">Chủ Nhật</div>
+          <div class="time">12 : 00 PM</div>
+          <div class="month">Tháng 10</div>
+          <div class="year">2025</div>
+        </div>
+        <section class="invitation-section">
+          <h2 class="title fade-element" data-animate="fade-up">
+            Trân Trọng Kính Mời
+          </h2>
+
+          <div class="photo-gallery">
+            <img
+              src="../images/anh1.jpeg"
+              alt="Wedding 1"
+              class="photo left fade-element"
+              data-animate="from-left"
+            />
+            <img
+              src="../images/anh2.jpeg"
+              alt="Wedding 2"
+              class="photo center fade-element"
+              data-animate="fade-up"
+            />
+            <img
+              src="../images/anh3.jpeg"
+              alt="Wedding 3"
+              class="photo right fade-element"
+              data-animate="from-right"
+            />
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document
+        .querySelectorAll(".fade-element")
+        .forEach((el) => observer.observe(el));
+
+      const observerWeddingTime = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      const observerInvitation = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document
+        .querySelectorAll(".fade-element")
+        .forEach((el) => observer.observe(el));
+      document
+        .querySelectorAll(".fade-element")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
